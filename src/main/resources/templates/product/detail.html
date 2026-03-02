@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Detail Produk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-700 text-white">
+
+
+<nav class="bg-gray-800 text-yellow-500 text-xl p-4 shadow-md">
+    <div class="container">
+        <a th:href="@{/}"
+           class="text-yellow-500 text-xl font-bold tracking-wide hover:text-yellow-400 transition">
+            Spring MVC Lab
+        </a>
+    </div>
+</nav>
+
+<div class="bg-gray-800 p-2 rounded-2xl shadow-xl max-w-fit mx-auto mt-10 px-4">
+
+    <!-- Jika produk ditemukan -->
+    <div th:if="${product != null}">
+        <h1 th:text="${product.name}" class="text-3xl font-bold mb-3 flex text-white">Nama Produk</h1>
+
+        <hr class="border-yellow-500 mb-6">
+
+        <div class="border border-yellow-500 rounded-xl w-fit">
+            <div>
+                <table class="border-separate border-spacing-x-8 border-spacing-y-4">
+                    <tr>
+                        <th>ID </th>
+                        <td th:text="${product.id}">1</td>
+                    </tr>
+                    <tr>
+                        <th>Nama </th>
+                        <td th:text="${product.name}">Nama</td>
+                    </tr>
+                    <tr>
+                        <th>Kategori </th>
+                        <td>
+                            <a th:href="@{/products/category/{cat}(cat=${product.category})}"
+                               th:text="${product.category}">Kategori</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Harga </th>
+                        <td th:text="'Rp ' + ${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}">
+                            Rp 0
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Stok </th>
+                        <td>
+                            <span th:text="${product.stock}">0</span>
+                            <span th:if="${product.stock < 20}" class="bg-red-500 text-white text-sm font-semibold px-2 py-1 rounded-full">
+                                Stok Menipis!
+                            </span>
+                            <span th:if="${product.stock >= 20}" class="bg-green-500 text-white text-sm font-semibold px-2 py-1 rounded-full">
+                                Tersedia
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jika produk tidak ditemukan -->
+    <div th:if="${product == null}">
+        <div class="alert alert-danger">
+            <h4>Produk Tidak Ditemukan</h4>
+            <p th:text="${error}">Error message</p>
+        </div>
+    </div>
+
+    <!-- Navigasi -->
+    <div class="flex justify-between mt-20">
+        <a th:href="@{/products}" class="px-6 py-3 w-fit border border-white
+                      rounded-xl transition
+                      duration-300 ease-in-out
+                      hover:bg-yellow-500
+                      hover:text-gray-800
+                      hover:border-yellow-500
+                      hover:scale-105">Kembali ke Daftar</a>
+        <a th:href="@{/}" class="px-6 py-3 border border-white
+                      rounded-xl transition
+                      duration-300 ease-in-out
+                      hover:bg-yellow-500
+                      hover:text-gray-800
+                      hover:border-yellow-500
+                      hover:scale-105">Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>
